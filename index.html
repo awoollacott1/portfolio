@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Woollacott | Conversational AI Designer & Product Owner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=optional" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0c0f;
+    --ink:#14161b;
+    --white:#ffffff;
+    --offwhite:#f5f6f8;
+    --paper:#fafafb;
+    --gray:#6b7280;
+    --gray-light:#9aa0ab;
+    --line:#e6e7eb;
+    --blue:#2b4bd6;
+    --blue-deep:#1d34a0;
+    --blue-tint:#eef1fd;
+    --green:#22c55e;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  p{margin:0 0 1.1em;}
+  h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .brand{font-weight:700;font-size:16px;letter-spacing:-0.01em;}
+  .brand span{color:var(--blue);}
+  nav.primary{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:500;}
+  nav.primary a{color:var(--gray);transition:color .15s ease;white-space:nowrap;}
+  nav.primary a:hover,nav.primary a.active{color:var(--ink);}
+  nav.primary a.cta-link{
+    color:#fff;background:var(--blue);padding:9px 18px;border-radius:100px;font-weight:600;
+  }
+  nav.primary a.cta-link:hover{background:var(--blue-deep);}
+
+  .eyebrow{
+    display:inline-block;
+    font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--blue);margin-bottom:22px;
+  }
+  .eyebrow.on-dark{color:#8fa4ff;}
+  .eyebrow.plain{color:var(--gray);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 40px;}
+  h1.title{
+    font-size:clamp(2.6rem,5.6vw,4.6rem);
+    line-height:1.03;
+    margin-bottom:26px;
+  }
+  h1.title .accent{color:var(--blue);}
+  .subhead{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:clamp(1.05rem,1.6vw,1.3rem);
+    color:#3a3d45;
+    max-width:520px;
+    line-height:1.55;
+    margin-bottom:34px;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:38px;}
+  .tag{
+    font-size:12.5px;font-weight:600;
+    padding:8px 14px;border-radius:100px;
+    background:var(--offwhite);border:1px solid var(--line);
+    color:#3a3d45;
+  }
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:100px;font-weight:600;font-size:14.5px;
+  }
+  .btn.primary{background:var(--blue);color:#fff;}
+  .btn.primary:hover{background:var(--blue-deep);}
+  .btn.outline{border:1px solid var(--line);color:var(--ink);}
+  .btn.outline:hover{border-color:var(--blue);color:var(--blue);}
+  .btn.ghost{border:1px solid rgba(255,255,255,0.25);color:#fff;}
+  .btn.on-blue{background:#fff;color:var(--blue-deep);}
+  .btn.on-blue:hover{background:var(--blue-tint);}
+
+  /* ---------- AI bubble graphic ---------- */
+  .bubble-hero{
+    position:relative;
+    margin-bottom:34px;
+    padding:92px 48px 56px;
+    background:linear-gradient(155deg,var(--blue) 0%,var(--blue-deep) 100%);
+    border-radius:36px;
+    box-shadow:0 30px 60px -28px rgba(43,75,214,0.5);
+  }
+  .bubble-hero::after{
+    content:"";
+    position:absolute;
+    left:48px;bottom:-24px;
+    width:0;height:0;
+    border-style:solid;
+    border-width:28px 34px 0 0;
+    border-color:var(--blue-deep) transparent transparent transparent;
+    filter:drop-shadow(0 6px 8px rgba(29,52,160,0.35));
+  }
+  .bubble-hero .avatar{
+    position:absolute;top:26px;left:30px;z-index:2;
+    width:38px;height:38px;border-radius:50%;
+    background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.4);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:14px;
+  }
+  .bubble-hero .bubble-tag{
+    position:absolute;top:30px;right:30px;z-index:2;
+    font-size:11px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,0.85);
+    border:1px solid rgba(255,255,255,0.35);border-radius:100px;padding:5px 12px;
+    display:flex;align-items:center;gap:6px;
+  }
+  .bubble-hero .bubble-tag svg{width:11px;height:11px;}
+  .bubble-body{max-width:640px;}
+  .bubble-body .mini-star{width:40px;height:40px;margin-bottom:18px;}
+  .bubble-body h1.title{color:#fff;}
+  .bubble-body h1.title .accent{color:#c9d6ff;}
+  .bubble-body .subhead{color:rgba(255,255,255,0.82);max-width:560px;}
+  .sparkle-glow{animation:glow-pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  .sparkle-main{animation:sparkle-pulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+  .sparkle-mini{animation:sparkle-pulse 3.2s ease-in-out infinite .3s;transform-box:fill-box;transform-origin:center;}
+  @keyframes sparkle-pulse{
+    0%,100%{transform:scale(1);opacity:.92;}
+    50%{transform:scale(1.12);opacity:1;}
+  }
+  @keyframes glow-pulse{
+    0%,100%{opacity:.5;}
+    50%{opacity:.9;}
+  }
+
+  .scroll-cue{
+    display:flex;align-items:center;gap:10px;margin-top:70px;
+    font-size:12.5px;color:var(--gray);font-weight:500;
+  }
+  .scroll-cue .line{width:34px;height:1px;background:var(--line);}
+
+  /* ---------- Section shell ---------- */
+  section{padding:90px 0;}
+  section.tight{padding:60px 0;}
+  section.alt{background:var(--offwhite);}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.12;}
+  .section-head .lede{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.1rem;color:#3a3d45;margin-top:16px;line-height:1.6;
+  }
+
+  /* ---------- Focus/case-study cards (shared component) ---------- */
+  .focus-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .focus-card{
+    border:1px solid var(--line);border-radius:16px;padding:36px;
+    background:var(--white);
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .focus-card:hover{border-color:var(--blue);transform:translateY(-2px);}
+  .focus-card .num{
+    font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.08em;margin-bottom:18px;
+  }
+  .focus-card h3{font-size:1.4rem;margin-bottom:12px;line-height:1.2;}
+  .focus-card p{color:var(--gray);font-size:14.5px;margin-bottom:16px;}
+  .focus-card .tag-row{margin-bottom:0;gap:8px;}
+  .focus-card .tag{font-size:11.5px;padding:6px 12px;}
+  .focus-card .arrow{
+    margin-top:20px;font-size:13.5px;font-weight:600;color:var(--blue);
+    display:flex;align-items:center;gap:6px;
+  }
+
+  .focus-card.placeholder{
+    border-style:dashed;background:var(--paper);
+  }
+  .focus-card.placeholder:hover{transform:none;border-color:var(--gray-light);}
+  .focus-card.placeholder .num{color:var(--gray-light);}
+  .focus-card.placeholder h3{color:var(--gray);}
+  .focus-card.placeholder .arrow{color:var(--gray);}
+  .badge-wip{
+    display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;
+    color:var(--gray);background:var(--offwhite);border:1px solid var(--line);
+    padding:4px 10px;border-radius:100px;margin-bottom:16px;
+  }
+
+  /* ---------- Closing CTA ---------- */
+  .cta{
+    background:var(--black);color:var(--white);
+    padding:110px 0;text-align:center;
+  }
+  .cta h2{font-size:clamp(1.9rem,4vw,3rem);max-width:680px;margin:0 auto 30px;line-height:1.15;}
+  .cta-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  footer.site{padding:36px 0;text-align:center;font-size:13px;color:var(--gray-light);}
+
+  @media (max-width:900px){
+    .wrap{padding:0 22px;}
+    .bubble-hero{padding:88px 26px 40px;}
+    .focus-cards{grid-template-columns:1fr;}
+    nav.primary{gap:18px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Adam Woollacott <span>·</span> Conversation Designer</a>
+    <nav class="primary">
+      <a href="#case-studies" class="active">My Work</a>
+      <a href="about.html">About</a>
+      <a href="https://www.linkedin.com/in/adamwoollacott/" class="cta-link" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="bubble-hero">
+      <div class="avatar">A</div>
+      <div class="bubble-tag">
+        <svg viewBox="0 0 20 20" fill="#fff"><path d="M10 0c.6 4.4 2 7 6 7.6-4 .6-5.4 3.2-6 7.6-.6-4.4-2-7-6-7.6 4-.6 5.4-3.2 6-7.6Z"/></svg>
+        AI-Designed
+      </div>
+
+      <div class="bubble-body">
+        <svg class="mini-star" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="miniGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle class="sparkle-glow" cx="30" cy="30" r="26" fill="url(#miniGlow)"/>
+          <path class="sparkle-main" d="M30 10 C32 24, 38 30, 52 30 C38 32, 32 38, 30 52 C28 38, 22 32, 8 30 C22 30, 28 24, 30 10 Z" fill="#ffffff"/>
+        </svg>
+
+        <h1 class="title">Hey, I'm <span class="accent">Adam</span>.</h1>
+        <p class="subhead">I'm a Conversational AI Designer &amp; Product Owner. I design the conversations, decision logic, and product thinking behind AI assistants that feel human.</p>
+        <div class="hero-ctas">
+          <a class="btn on-blue" href="#case-studies">See my work</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASE STUDIES ================= -->
+<section id="case-studies">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow plain">My Work</span>
+      <h2>Case Studies</h2>
+      <p class="lede">A closer look at how I design the behavior, logic, and structure behind conversational AI products.</p>
+    </div>
+
+    <div class="focus-cards">
+      <a class="focus-card" href="generative-ai-shopping-assistant.html">
+        <div class="num">CASE STUDY 01</div>
+        <h3>Building a Generative AI Shopping Assistant</h3>
+        <p>Designing conversation behavior, ontology, and UI for an LLM-driven shopping assistant, including a decision matrix for uncertainty and a data-driven conversation model.</p>
+        <div class="tag-row">
+          <span class="tag">Conversation Design</span>
+          <span class="tag">Behaviour Design</span>
+          <span class="tag">Ontology</span>
+        </div>
+        <div class="arrow">Read the case study →</div>
+      </a>
+
+      <a class="focus-card" href="case-study-2.html">
+        <div class="num">CASE STUDY 02</div>
+        <h3>Bringing the In-Store Shopping Experience Online</h3>
+        <p>A multi-retailer live chat and appointment booking chatbot that connected online shoppers with real in-store sales associates, bringing the in-store experience online across 15 enterprise retail clients.</p>
+        <div class="tag-row">
+          <span class="tag">Conversation Design</span>
+          <span class="tag">Data Analytics</span>
+          <span class="tag">UI Design</span>
+        </div>
+        <div class="arrow">Read the case study →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow on-dark">Get in touch</span>
+    <h2>Want to talk conversation design, or work together?</h2>
+    <div class="cta-links">
+      <a class="btn primary" href="mailto:amwoollacott@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/adamwoollacott/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">© 2026 Adam Woollacott</div>
+</footer>
+
+</body>
+</html>

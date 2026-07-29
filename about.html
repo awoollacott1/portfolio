@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Adam Woollacott</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=optional" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0c0f;
+    --ink:#14161b;
+    --white:#ffffff;
+    --offwhite:#f5f6f8;
+    --paper:#fafafb;
+    --gray:#6b7280;
+    --gray-light:#9aa0ab;
+    --line:#e6e7eb;
+    --blue:#2b4bd6;
+    --blue-deep:#1d34a0;
+    --blue-tint:#eef1fd;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  p{margin:0 0 1.1em;}
+  h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+  .wrap.narrow{max-width:760px;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;max-width:var(--maxw);
+  }
+  .brand{font-weight:700;font-size:16px;letter-spacing:-0.01em;}
+  .brand span{color:var(--blue);}
+  nav.primary{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:500;}
+  nav.primary a{color:var(--gray);transition:color .15s ease;white-space:nowrap;}
+  nav.primary a:hover,nav.primary a.active{color:var(--ink);}
+  nav.primary a.cta-link{
+    color:#fff;background:var(--blue);padding:9px 18px;border-radius:100px;font-weight:600;
+  }
+  nav.primary a.cta-link:hover{background:var(--blue-deep);}
+
+  .eyebrow{
+    display:inline-block;
+    font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--blue);margin-bottom:22px;
+  }
+  .eyebrow.on-dark{color:#8fa4ff;}
+  .eyebrow.plain{color:var(--gray);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 30px;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  h1.title{
+    font-size:clamp(2.4rem,5.2vw,4rem);
+    line-height:1.06;
+    margin-bottom:30px;
+  }
+  .lede-big{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:clamp(1.15rem,1.9vw,1.5rem);
+    color:#2b2e35;
+    line-height:1.6;
+    margin-bottom:0;
+  }
+  .portrait{
+    border-radius:24px;overflow:hidden;
+    border:1px solid var(--line);
+    box-shadow:0 30px 60px -30px rgba(20,22,27,0.25);
+    aspect-ratio:4/5;
+  }
+  .portrait img{width:100%;height:100%;object-fit:cover;}
+
+  /* ---------- Bio prose ---------- */
+  section{padding:70px 0;}
+  section.tight{padding:50px 0;}
+  section.alt{background:var(--offwhite);}
+  .prose{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.15rem;
+    line-height:1.75;
+    color:#26282f;
+    max-width:720px;
+  }
+  .prose p{margin-bottom:1.3em;}
+
+  hr.rule{border:none;border-top:1px solid var(--line);margin:0 0 60px;}
+
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.15;}
+
+  /* ---------- Principles grid ---------- */
+  .role-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .role-cell{background:var(--white);padding:30px 24px;}
+  .role-cell h4{font-size:15px;margin-bottom:8px;line-height:1.3;}
+  .role-cell p{font-size:13.5px;color:var(--gray);margin:0;line-height:1.5;}
+  .role-num{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:14px;}
+
+  /* ---------- Tags ---------- */
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{
+    font-size:12.5px;font-weight:600;
+    padding:8px 14px;border-radius:100px;
+    background:var(--offwhite);border:1px solid var(--line);
+    color:#3a3d45;
+  }
+
+  /* ---------- Closing CTA ---------- */
+  .cta{
+    background:var(--black);color:var(--white);
+    padding:110px 0;text-align:center;
+  }
+  .cta h2{font-size:clamp(1.9rem,4vw,3rem);max-width:680px;margin:0 auto 30px;line-height:1.15;}
+  .cta-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:100px;font-weight:600;font-size:14.5px;
+  }
+  .btn.primary{background:var(--blue);color:#fff;}
+  .btn.ghost{border:1px solid rgba(255,255,255,0.25);color:#fff;}
+
+  footer.site{padding:36px 0;text-align:center;font-size:13px;color:var(--gray-light);}
+
+  @media (max-width:900px){
+    .wrap{padding:0 22px;}
+    .role-grid{grid-template-columns:1fr 1fr;}
+    .hero-grid{grid-template-columns:1fr;}
+    .portrait{max-width:320px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Adam Woollacott <span>·</span> Conversation Designer</a>
+    <nav class="primary">
+      <a href="index.html#case-studies">My Work</a>
+      <a href="about.html" class="active">About</a>
+      <a href="https://www.linkedin.com/in/adamwoollacott/" class="cta-link" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">About</span>
+        <h1 class="title">I design conversational AI experiences that matter.</h1>
+      </div>
+      <div class="portrait">
+        <img src="images/adam-photo.jpg" alt="Adam Woollacott">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BIO ================= -->
+<section class="tight">
+  <div class="wrap">
+    <div class="prose">
+      <p>I'm Adam, a Conversational AI Designer based in Quebec, Canada. Over the past five years, I've designed end-to-end conversational AI experiences for enterprise clients, from early UX research and LLM prompt strategy through behavior design and deployment. I like to follow a data-driven approach, digging into metrics to find where the user experience can improve, weighing that against product strategy and outcomes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow on-dark">Get in touch</span>
+    <h2>Want to talk conversation design, or work together?</h2>
+    <div class="cta-links">
+      <a class="btn primary" href="mailto:amwoollacott@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/adamwoollacott/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">© 2026 Adam Woollacott</div>
+</footer>
+
+</body>
+</html>

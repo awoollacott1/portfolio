@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bringing the In-Store Shopping Experience Online | Adam Woollacott</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,wght@0,400;0,500;1,400&display=optional" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0c0f;
+    --ink:#14161b;
+    --white:#ffffff;
+    --offwhite:#f5f6f8;
+    --paper:#fafafb;
+    --gray:#6b7280;
+    --gray-light:#9aa0ab;
+    --line:#e6e7eb;
+    --blue:#2b4bd6;
+    --blue-deep:#1d34a0;
+    --blue-tint:#eef1fd;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  p{margin:0 0 1.1em;}
+  h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-0.02em;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 40px;}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  header.site .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:76px;
+  }
+  .brand{font-weight:700;font-size:16px;letter-spacing:-0.01em;}
+  .brand span{color:var(--blue);}
+  nav.primary{display:flex;align-items:center;gap:32px;font-size:14px;font-weight:500;}
+  nav.primary a{color:var(--gray);transition:color .15s ease;white-space:nowrap;}
+  nav.primary a:hover,nav.primary a.active{color:var(--ink);}
+  nav.primary a.cta-link{
+    color:#fff;background:var(--blue);padding:9px 18px;border-radius:100px;font-weight:600;
+  }
+  nav.primary a.cta-link:hover{background:var(--blue-deep);}
+
+  .breadcrumb{
+    display:block;margin-bottom:34px;font-size:13.5px;font-weight:500;color:var(--gray);
+  }
+  .breadcrumb:hover{color:var(--blue);}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:36px 0 10px;}
+  .eyebrow{
+    display:inline-block;
+    font-size:12.5px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--blue);margin-bottom:22px;
+  }
+  .eyebrow.on-dark{color:#8fa4ff;}
+  .eyebrow.plain{color:var(--gray);}
+  h1.title{
+    font-size:clamp(2.4rem,5.4vw,4.4rem);
+    line-height:1.04;
+    max-width:920px;
+    margin-bottom:28px;
+  }
+  .subhead{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:clamp(1.05rem,1.6vw,1.35rem);
+    color:#3a3d45;
+    max-width:680px;
+    line-height:1.55;
+    margin-bottom:36px;
+  }
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:0;}
+  .tag{
+    font-size:12.5px;font-weight:600;
+    padding:8px 14px;border-radius:100px;
+    background:var(--offwhite);border:1px solid var(--line);
+    color:#3a3d45;
+  }
+
+  .hero-art{
+    border-radius:18px;
+    background:linear-gradient(155deg,var(--blue) 0%,var(--blue-deep) 100%);
+    padding:0;overflow:hidden;
+    box-shadow:0 30px 60px -25px rgba(43,75,214,0.45);
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:90px 0;}
+  section.tight{padding:70px 0;}
+  section.alt{background:var(--offwhite);}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.12;}
+  .section-head .lede{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.1rem;color:#3a3d45;margin-top:16px;line-height:1.6;
+  }
+  hr.rule{border:none;border-top:1px solid var(--line);margin:0;}
+
+  /* ---------- Role / ownership grid ---------- */
+  .role-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .role-cell{background:var(--white);padding:30px 24px;}
+  .role-cell h4{font-size:15px;margin-bottom:8px;}
+  .role-cell p{font-size:13.5px;color:var(--gray);margin:0;line-height:1.5;}
+  .role-num{font-size:13px;color:var(--blue);font-weight:700;margin-bottom:14px;}
+
+  /* ---------- Focus overview cards ---------- */
+  .focus-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+  .focus-card{
+    border:1px solid var(--line);border-radius:16px;padding:36px;
+    background:var(--white);
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .focus-card:hover{border-color:var(--blue);transform:translateY(-2px);}
+  .focus-card .num{
+    font-size:13px;font-weight:700;color:var(--blue);letter-spacing:.08em;margin-bottom:18px;
+  }
+  .focus-card h3{font-size:1.4rem;margin-bottom:12px;line-height:1.2;}
+  .focus-card p{color:var(--gray);font-size:14.5px;margin-bottom:0;}
+
+  /* ---------- Deep-dive layout ---------- */
+  .deepdive{padding:110px 0;}
+  .dd-head{max-width:760px;margin-bottom:56px;}
+  .dd-label{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:16px;}
+  .dd-head h2{font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.1;}
+
+  .dd-block{
+    display:grid;grid-template-columns:200px 1fr;gap:40px;
+    padding:36px 0;border-top:1px solid var(--line);
+  }
+  .dd-block:last-of-type{border-bottom:1px solid var(--line);}
+  .dd-block .label{font-size:14px;font-weight:700;color:var(--ink);}
+  .dd-block .label small{display:block;font-weight:500;color:var(--gray-light);font-size:12px;margin-top:4px;}
+  .dd-block .body{font-size:15.5px;color:#2b2e35;line-height:1.65;}
+  .dd-block .body p:last-child{margin-bottom:0;}
+
+  .diagram-frame{
+    margin:48px 0;border:1px solid var(--line);border-radius:16px;
+    background:var(--paper);padding:38px 34px;
+  }
+  .diagram-cap{font-size:12.5px;color:var(--gray);margin-top:18px;text-align:center;font-weight:500;}
+
+  .tools-row{
+    display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;
+  }
+  .tools-row .tag{background:var(--blue-tint);border-color:transparent;color:var(--blue-deep);}
+
+  blockquote.pull{
+    font-family:'Newsreader',Georgia,serif;
+    font-style:italic;
+    font-size:clamp(1.3rem,2.6vw,1.8rem);
+    line-height:1.4;
+    color:var(--ink);
+    max-width:780px;
+    margin:44px 0 44px 240px;
+    padding-left:26px;
+    border-left:3px solid var(--blue);
+  }
+
+  /* ---------- Hypothesis list ---------- */
+  .hypo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px;}
+  .hypo-item{border-left:3px solid var(--blue-tint);padding-left:20px;}
+  .hypo-item p{font-size:15.5px;color:#2b2e35;line-height:1.65;margin:0 0 10px;}
+  .hypo-item p b{color:var(--ink);}
+  .hypo-sub{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;}
+  .hypo-sub li{font-size:14.5px;color:#2b2e35;line-height:1.6;}
+  .hypo-sub b{color:var(--blue-deep);}
+
+  /* ---------- Stat strip ---------- */
+  .stat-solo{
+    max-width:340px;margin:32px auto 48px;text-align:center;padding:32px 0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat-solo .eyebrow-label{font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);margin-bottom:10px;}
+  .stat-solo .num{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--blue);letter-spacing:-0.02em;}
+  .stat-solo .cap{font-size:13.5px;color:var(--gray);margin-top:8px;line-height:1.4;}
+
+  /* ---------- Closing CTA ---------- */
+  .cta{
+    background:var(--black);color:var(--white);
+    padding:110px 0;text-align:center;
+  }
+  .cta h2{font-size:clamp(1.9rem,4vw,3rem);max-width:680px;margin:0 auto 30px;line-height:1.15;}
+  .cta-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:100px;font-weight:600;font-size:14.5px;
+  }
+  .btn.primary{background:var(--blue);color:#fff;}
+  .btn.ghost{border:1px solid rgba(255,255,255,0.25);color:#fff;}
+
+  footer.site{padding:36px 0;text-align:center;font-size:13px;color:var(--gray-light);}
+
+  @media (max-width:860px){
+    .wrap{padding:0 22px;}
+    .role-grid{grid-template-columns:1fr 1fr;}
+    .focus-cards{grid-template-columns:1fr;}
+    .dd-block{grid-template-columns:1fr;gap:14px;}
+    blockquote.pull{margin-left:0;}
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal-left{opacity:0;transform:translateX(-36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal-right{opacity:0;transform:translateX(36px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in-view,.reveal-left.in-view,.reveal-right.in-view{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal,.reveal-left,.reveal-right{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Adam Woollacott <span>·</span> Conversation Designer</a>
+    <nav class="primary">
+      <a href="index.html#case-studies">My Work</a>
+      <a href="about.html">About</a>
+      <a href="https://www.linkedin.com/in/adamwoollacott/" class="cta-link" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <a class="breadcrumb" href="index.html#case-studies">← All case studies</a>
+    <span class="eyebrow">Case Study</span>
+    <h1 class="title">Bringing the in-store shopping experience online</h1>
+    <p class="subhead">A multi-retailer live chat and appointment booking chatbot that connected online shoppers with real in-store sales associates, bringing the in-store experience online across 15 enterprise retail clients.</p>
+    <div class="tag-row">
+      <span class="tag">Conversation Design</span>
+      <span class="tag">Data Analytics</span>
+      <span class="tag">Root-Cause Analysis</span>
+      <span class="tag">Critical Thinking</span>
+      <span class="tag">UI Design</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= ROLE ================= -->
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow plain">My Role</span>
+      <h2>Conversation Designer, Product Owner</h2>
+      <p class="lede">Owned the end-to-end experience: conversational flows, UX, data, and short-term roadmap across all 15 retailers.</p>
+      <p class="lede">I took ownership of the product's direction, partnering closely with engineering, design, and leadership to shape the short-term roadmap. My work began with identifying the product's core issues, then building the reliable processes and data needed to identify drop-off and improve the user experience.</p>
+    </div>
+
+    <div class="role-grid reveal">
+      <div class="role-cell">
+        <div class="role-num">01</div>
+        <h4>Conversational Flows</h4>
+      </div>
+      <div class="role-cell">
+        <div class="role-num">02</div>
+        <h4>UX</h4>
+      </div>
+      <div class="role-cell">
+        <div class="role-num">03</div>
+        <h4>Data</h4>
+      </div>
+      <div class="role-cell">
+        <div class="role-num">04</div>
+        <h4>Short-Term Roadmap</h4>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE PROBLEM ================= -->
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">The Problem</span>
+      <h2>Getting shoppers to the right in-store assistant as fast as possible</h2>
+      <p class="lede">As the product scaled, the priority was getting shoppers to the right in-store assistant as fast as possible, without long conversations or forms just to capture basic details, all while working within the existing technical architecture and ensuring data was consistent enough to demonstrate value and prioritize improvements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOCUS OVERVIEW ================= -->
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Where I focused</span>
+      <h2>Two areas of greatest impact</h2>
+      <p class="lede">This case study focuses on two areas where I had the greatest impact.</p>
+    </div>
+
+    <div class="focus-cards reveal">
+      <a class="focus-card" href="#focus-01">
+        <div class="num">FOCUS AREA 01</div>
+        <h3>Building an Analytics Framework to Track Conversational AI Performance</h3>
+        <p>Data across clients was gapped, inconsistent, and scattered across multiple sources.</p>
+      </a>
+      <a class="focus-card" href="#focus-02">
+        <div class="num">FOCUS AREA 02</div>
+        <h3>Diagnosing and Reducing Drop-off Through Conversational Analysis</h3>
+        <p>Multiple clients were seeing user drop-off within the chatbot flow, and the underlying cause wasn't clear from the data alone.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOCUS 01 ================= -->
+<section class="deepdive" id="focus-01">
+  <div class="wrap">
+    <div class="dd-head">
+      <div class="dd-label">Focus Area 01</div>
+      <h2>Building an Analytics Framework to Track Conversational AI Performance</h2>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">The Problem<small>Framing the problem</small></div>
+      <div class="body">
+        <p>Data across clients was gapped, inconsistent, and scattered across multiple sources. This made it hard to understand where users were dropping off and demonstrate the product's value.</p>
+      </div>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">My Analysis<small>Diagnosing why</small></div>
+      <div class="body">
+        <p>By reviewing how data was being collected and reported across the product, I then analyzed trends and compared data across multiple clients and months. This surfaced the root causes of the inaccuracy, along with where in the experience users were actually dropping off.</p>
+      </div>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">The Decision<small>What I changed</small></div>
+      <div class="body">
+        <p>Rather than make incremental improvements to every client, I decided to create an analytics tool and process that would accurately pull data quickly and consistently. This included a client health score to flag which clients needed urgent attention versus which were performing well.</p>
+      </div>
+    </div>
+
+    <div class="diagram-frame reveal-left">
+      <img src="images/engagement-dashboard.png" alt="Sidebar Engagement Dashboard showing the L1-L3 conversion funnel, client health scoring, and engagement trend" style="border-radius:10px;border:1px solid var(--line);">
+      <div class="diagram-cap">Illustrative data, anonymized for portfolio use: the engagement dashboard tracking the funnel, client health scores, and trend over time.</div>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">Why<small>The reasoning</small></div>
+      <div class="body">
+        <p>For the success of the product, a standardized, reproducible process would ensure the product could continue to scale.</p>
+      </div>
+    </div>
+
+    <blockquote class="pull">A one-off cleanup would have left the same recurring problem.</blockquote>
+
+    <div class="dd-block">
+      <div class="label">Outcome<small>What shipped</small></div>
+      <div class="body">
+        <p>Shipped a standardized analytics process that cut monthly reporting time by 50%, replacing fragmented, inconsistent data with one reliable source, giving the product team a faster, clearer base for roadmap and client-health decisions.</p>
+      </div>
+    </div>
+
+    <div class="stat-solo reveal">
+      <div class="eyebrow-label">Reporting Time</div>
+      <div class="num">↓50%</div>
+      <div class="cap">Cut monthly reporting time by 50%</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOCUS 02 ================= -->
+<section class="deepdive alt" id="focus-02">
+  <div class="wrap">
+    <div class="dd-head">
+      <div class="dd-label">Focus Area 02</div>
+      <h2>Diagnosing and Reducing Drop-off Through Conversational Analysis</h2>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">The Challenge<small>Framing the problem</small></div>
+      <div class="body">
+        <p>Multiple clients were seeing user drop-off within the chatbot flow, and the underlying cause wasn't clear from the data alone.</p>
+      </div>
+    </div>
+
+    <blockquote class="pull">Rather than guess at a fix, I treated it as a diagnostic problem: test the cheapest, fastest hypothesis first, and only escalate once simpler options were ruled out.</blockquote>
+
+    <div class="dd-block">
+      <div class="label">My Approach<small>Diagnosing why</small></div>
+      <div class="body">
+        <p>With a reliable data source now in place from <a href="#focus-01" style="color:var(--blue);text-decoration:underline;">Focus Area 1</a>, funnel analysis showed a large percentage of users dropping off between the main menu and the start of individual flows. Users were viewing the menu, then leaving without entering a flow. This pinpointed the main menu as the point of failure.</p>
+      </div>
+    </div>
+
+    <div class="diagram-frame reveal-left">
+      <svg viewBox="0 0 1080 260" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+        <text x="20" y="30" font-size="12" font-weight="700" fill="#6b7280" letter-spacing="0.08em">WHERE USERS WERE DROPPING OFF</text>
+
+        <g font-size="12.5" fill="#3a3d45">
+          <text x="20" y="76">Main menu viewed</text>
+          <rect x="220" y="60" width="820" height="22" rx="4" fill="#2b4bd6"/>
+
+          <text x="20" y="128">Individual flow started</text>
+          <rect x="220" y="112" width="360" height="22" rx="4" fill="#b3c2ff"/>
+        </g>
+
+        <g stroke="#c7cbd6" stroke-width="1.4" fill="none" stroke-dasharray="3,3">
+          <path d="M580 82 L580 112"/>
+        </g>
+
+        <rect x="620" y="90" width="230" height="50" rx="10" fill="#fdecec" stroke="#f3b8b8"/>
+        <text x="735" y="111" text-anchor="middle" font-size="11.5" font-weight="700" fill="#a02020">Users dropping off</text>
+        <text x="735" y="127" text-anchor="middle" font-size="10.5" fill="#6b3434">between menu and flow start</text>
+
+        <text x="20" y="180" font-size="11.5" fill="#9aa0ab">Funnel analysis pinpointed the main menu as the point of failure.</text>
+      </svg>
+      <div class="diagram-cap">Illustrative example, not the exact production funnel data.</div>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">Testing the Hypotheses<small>One at a time</small></div>
+      <div class="body">
+        <ul class="hypo-list">
+          <li class="hypo-item">
+            <p><b>UI hypothesis:</b> Usability testing surfaced recurring feedback that users disliked the number of clicks required to navigate the carousel.</p>
+            <ul class="hypo-sub">
+              <li><b>Action:</b> Redesigned the main menu into a cleaner list to reduce cognitive load, a low-risk, fast-to-ship change that would be easy to measure.</li>
+              <li><b>Result:</b> A slight reduction in drop-off. An improvement, but not the root cause.</li>
+            </ul>
+          </li>
+          <li class="hypo-item">
+            <p><b>Clarity hypothesis:</b> As drop-off was occurring at the first initial step, users may not have understood the bot's purpose.</p>
+            <ul class="hypo-sub">
+              <li><b>Action:</b> Rewrote the main menu copy to state it more explicitly.</li>
+              <li><b>Result:</b> Another small reduction. Again an improvement, but not the root cause.</li>
+            </ul>
+          </li>
+          <li class="hypo-item">
+            <p><b>Technical hypothesis:</b> With UX explanations ruled out, I suspected a technical root cause.</p>
+            <ul class="hypo-sub">
+              <li><b>Action:</b> Partnered with engineering to dig deeper into the logs, uncovering an issue affecting user-perceived latency.</li>
+              <li><b>Result:</b> Once resolved, drop-off dropped significantly.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="diagram-frame reveal-left">
+      <img src="images/chat-widget-before-after.jpg" alt="Before and after comparison of the main menu UI change, redesigning the carousel into a cleaner list" style="border-radius:10px;border:1px solid var(--line);">
+      <div class="diagram-cap">Before: the original carousel-style menu. After: the redesigned list, one of the three changes that contributed to the drop-off reduction.</div>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">Analysis<small>What it showed</small></div>
+      <div class="body">
+        <p>Each hypothesis was tested in isolation, ruling out issues one at a time, starting with the fastest to test before committing engineering time to a deeper technical investigation. This meant spending effort on UI and copy changes that ultimately weren't the root cause, but it kept the process thorough without wasting time or cost.</p>
+      </div>
+    </div>
+
+    <div class="dd-block">
+      <div class="label">Outcome<small>What shipped</small></div>
+      <div class="body">
+        <p>30% reduction in main menu drop-off, with all three hypotheses contributing to the result.</p>
+      </div>
+    </div>
+
+    <div class="stat-solo reveal">
+      <div class="eyebrow-label">Drop-off</div>
+      <div class="num">↓30%</div>
+      <div class="cap">Reduction in main menu drop-off</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow on-dark">Get in touch</span>
+    <h2>Want to know more about this project?</h2>
+    <div class="cta-links">
+      <a class="btn primary" href="mailto:amwoollacott@gmail.com">Email me</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/adamwoollacott/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">© 2026 Adam Woollacott</div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('in-view', entry.isIntersecting);
+    });
+  }, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
+  revealEls.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
